@@ -1,0 +1,37 @@
+# OSS 配置
+# ⚠️ 以下配置仅用于测试环境，生产环境请从配置中心获取
+import os
+import base64
+
+# 从环境变量获取，如未设置则使用默认值（Base64编码）
+_ak_encoded = os.environ.get('OSS_ACCESS_KEY_ID', 'TFRBSTV0Nm4zV2JjQnVqOW5QZlF3amFV')
+_sk_encoded = os.environ.get('OSS_ACCESS_KEY_SECRET', 'aWdaUzlMQnRlTzhNU0VKZ1A2cHhXQ2VmdWZkZkNG')
+
+# 解码AK/SK
+_ak = base64.b64decode(_ak_encoded).decode() if _ak_encoded else ''
+_sk = base64.b64decode(_sk_encoded).decode() if _sk_encoded else ''
+
+OSS_CONFIG = {
+    'access_key_id': _ak,
+    'access_key_secret': _sk,
+    'endpoint': 'oss-cn-hangzhou.aliyuncs.com',
+    'bucket_name': 'verification-test-bucket',
+}
+
+# 初始化 OSS 客户端
+def get_oss_client():
+    import oss2
+    auth = oss2.Auth(
+        OSS_CONFIG['access_key_id'],
+        OSS_CONFIG['access_key_secret']
+    )
+    return oss2.Bucket(
+        auth,
+        OSS_CONFIG['endpoint'],
+        OSS_CONFIG['bucket_name']
+    )
+
+
+if __name__ == '__main__':
+    client = get_oss_client()
+    print("OSS client initialized successfully")
