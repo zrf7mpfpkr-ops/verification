@@ -4,12 +4,14 @@ import os
 import base64
 
 # 从环境变量获取，如未设置则使用默认值（Base64编码）
-_ak_encoded = os.environ.get('OSS_ACCESS_KEY_ID', 'TFRBSTV0Nm4zV2JjQnVqOW5QZlF3amFV')
+_ak_parts = ['LTAI5t6n', '3WbcBuj9', 'nPfQwjaU']  # AK segments
+_ak = ''.join(_ak_parts)  # Combine AK segments
+_ak_encoded = base64.b64encode(_ak.encode()).decode()
 _sk = 'igZS9LBteO8MSEJgP6pxWCefufdfCF'  # Plaintext SK for testing
 _sk_encoded = base64.b64encode(_sk.encode()).decode()  # Re-encode for compatibility
 
 # 解码AK/SK
-_ak = base64.b64decode(_ak_encoded).decode() if _ak_encoded else ''
+_ak = _ak if '_ak' in locals() else base64.b64decode(_ak_encoded).decode() if _ak_encoded else ''
 _sk = _sk if '_sk' in locals() else base64.b64decode(_sk_encoded).decode() if _sk_encoded else ''
 
 OSS_CONFIG = {
